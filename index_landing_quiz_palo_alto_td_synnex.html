@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Palo Alto Networks | TD SYNNEX</title>
+  <meta name="description" content="Teste seus conhecimentos em segurança cibernética no quiz especial da Palo Alto Networks em parceria com a TD SYNNEX." />
+
+  <style>
+    :root {
+      --td-teal: #00b7c6;
+      --td-dark: #005758;
+      --palo-orange: #ff4f1f;
+      --palo-red: #d94b26;
+      --ink: #0b1720;
+      --muted: #5a6b7a;
+      --line: rgba(12, 23, 32, 0.12);
+      --bg: #f5f8fb;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(11, 23, 32, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(0, 183, 198, 0.20), transparent 34%),
+        radial-gradient(circle at top right, rgba(255, 79, 31, 0.16), transparent 32%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 56%, #ffffff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      padding: 28px 0 16px;
+    }
+
+    .brand-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 40px rgba(11, 23, 32, 0.07);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+    }
+
+    .logo-img {
+      display: block;
+      max-height: 42px;
+      max-width: 220px;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .logo-fallback.td {
+      color: var(--td-dark);
+      font-size: 1.15rem;
+    }
+
+    .td-mark {
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--td-teal);
+      border-radius: 999px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .td-mark::before,
+    .td-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      border: 3px solid var(--td-teal);
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(-36deg);
+    }
+
+    .td-mark::before {
+      inset: 7px;
+    }
+
+    .td-mark::after {
+      inset: 14px;
+    }
+
+    .logo-fallback.palo {
+      color: #111111;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      font-weight: 900;
+    }
+
+    .palo-mark {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 12px);
+      gap: 4px;
+      transform: skew(-16deg);
+      margin-right: 2px;
+    }
+
+    .palo-mark span {
+      height: 28px;
+      background: var(--palo-orange);
+      display: block;
+    }
+
+    .palo-word small {
+      display: block;
+      font-size: 0.47rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: -2px;
+      text-align: right;
+    }
+
+    .divider {
+      width: 1px;
+      height: 42px;
+      background: var(--line);
+      flex: 0 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+      align-items: center;
+      gap: 42px;
+      padding: 74px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 79, 31, 0.10);
+      color: #a93716;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--palo-orange);
+      box-shadow: 0 0 0 6px rgba(255, 79, 31, 0.16);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5.65rem);
+      line-height: 0.96;
+      letter-spacing: -0.07em;
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--palo-orange), var(--td-teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 670px;
+      color: var(--muted);
+      font-size: clamp(1.06rem, 1.8vw, 1.28rem);
+      line-height: 1.65;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--palo-orange), var(--palo-red));
+      box-shadow: 0 16px 36px rgba(255, 79, 31, 0.30);
+    }
+
+    .button-secondary {
+      color: var(--td-dark);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(11, 23, 32, 0.08);
+    }
+
+    .button-primary:hover,
+    .button-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 460px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(1px);
+      opacity: 0.94;
+    }
+
+    .orb.one {
+      width: 210px;
+      height: 210px;
+      background: rgba(0, 183, 198, 0.16);
+      top: 0;
+      right: 18px;
+    }
+
+    .orb.two {
+      width: 148px;
+      height: 148px;
+      background: rgba(255, 79, 31, 0.15);
+      left: 0;
+      bottom: 22px;
+    }
+
+    .cyber-card {
+      position: relative;
+      width: min(100%, 450px);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .cyber-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 87, 88, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 87, 88, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 68%);
+      pointer-events: none;
+    }
+
+    .score-pill {
+      position: relative;
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0, 183, 198, 0.12);
+      color: var(--td-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 22px;
+    }
+
+    .question-box {
+      position: relative;
+      padding: 24px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 42px rgba(11, 23, 32, 0.08);
+    }
+
+    .question-box h2 {
+      font-size: 1.5rem;
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .option {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f7fafc;
+      border: 1px solid rgba(11, 23, 32, 0.07);
+      color: #263746;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    .option strong {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--palo-orange);
+      font-size: 0.78rem;
+    }
+
+    .mini-stats {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mini-stat {
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat b {
+      display: block;
+      font-size: 1.18rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.25;
+    }
+
+    .section {
+      padding: 54px 0;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      color: var(--palo-orange);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+      line-height: 1.03;
+      letter-spacing: -0.055em;
+      margin-bottom: 14px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.68;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 36px rgba(11, 23, 32, 0.07);
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 79, 31, 0.14), rgba(0, 183, 198, 0.16));
+      margin-bottom: 18px;
+      font-size: 1.35rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.025em;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .quiz-section {
+      padding: 62px 0 70px;
+    }
+
+    .quiz-container {
+      border-radius: var(--radius-xl);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .quiz-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 26px;
+      color: #ffffff;
+      background:
+        linear-gradient(135deg, rgba(11, 23, 32, 0.92), rgba(0, 87, 88, 0.90)),
+        radial-gradient(circle at top right, rgba(255, 79, 31, 0.68), transparent 36%);
+    }
+
+    .quiz-banner h2 {
+      font-size: clamp(1.55rem, 3vw, 2.4rem);
+      letter-spacing: -0.045em;
+      margin-bottom: 6px;
+    }
+
+    .quiz-banner p {
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.5;
+    }
+
+    .secure-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .quiz-embed {
+      padding: 28px;
+      min-height: 420px;
+    }
+
+    .quiz-embed ins.quizurembed {
+      display: block;
+      width: 100%;
+      min-height: 420px;
+    }
+
+    .footer {
+      padding: 34px 0 42px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer a {
+      color: var(--td-dark);
+      font-weight: 700;
+    }
+
+    @media (max-width: 920px) {
+      .brand-card,
+      .hero,
+      .quiz-banner,
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .brand-card {
+        align-items: flex-start;
+      }
+
+      .divider {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-banner {
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-shell {
+        width: min(100% - 26px, 1180px);
+      }
+
+      .brand-card,
+      .feature-card,
+      .quiz-banner,
+      .quiz-embed {
+        padding: 20px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button-primary,
+      .button-secondary {
+        width: 100%;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="site-shell">
+      <div class="brand-card" aria-label="TD SYNNEX e Palo Alto Networks">
+        <a class="brand-logo" href="#" aria-label="TD SYNNEX">
+          <img class="logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Logo_TD_SYNNEX.svg/3840px-Logo_TD_SYNNEX.svg.png" alt="TD SYNNEX" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+          <span class="logo-fallback td" style="display: none;"><span class="td-mark" aria-hidden="true"></span>TD SYNNEX</span>
+        </a>
+
+        <span class="divider" aria-hidden="true"></span>
+
+        <a class="brand-logo" href="#" aria-label="Palo Alto Networks">
+          <img class="logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/PaloAltoNetworks_2020_Logo.svg/1280px-PaloAltoNetworks_2020_Logo.svg.png" alt="Palo Alto Networks" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+          <span class="logo-fallback palo" style="display: none;">
+            <span class="palo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="palo-word">paloalto<small>Networks</small></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero site-shell">
+      <div>
+        <div class="eyebrow">Quiz especial para parceiros</div>
+        <h1>Teste seus conhecimentos em <span class="gradient-text">segurança cibernética</span></h1>
+        <p class="hero-copy">
+          A TD SYNNEX, em parceria com a Palo Alto Networks, preparou uma experiência rápida e interativa para você avaliar seu conhecimento sobre proteção, prevenção e estratégias modernas de cybersecurity.
+        </p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#quiz">Começar o quiz</a>
+          <a class="button-secondary" href="#sobre">Ver detalhes</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <span class="orb one"></span>
+        <span class="orb two"></span>
+        <div class="cyber-card">
+          <span class="score-pill">Cybersecurity Challenge</span>
+          <div class="question-box">
+            <h2>Você está preparado para responder?</h2>
+            <div class="option"><strong>A</strong><span>Prevenção contra ameaças avançadas</span></div>
+            <div class="option"><strong>B</strong><span>Proteção de dados, usuários e aplicações</span></div>
+            <div class="option"><strong>C</strong><span>Visibilidade e resposta a incidentes</span></div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><b>6</b><span>perguntas objetivas</span></div>
+            <div class="mini-stat"><b>100%</b><span>foco em segurança</span></div>
+            <div class="mini-stat"><b>+Valor</b><span>para o canal</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section site-shell" id="sobre">
+      <div class="section-header">
+        <p class="section-kicker">Sobre a iniciativa</p>
+        <h2 class="section-title">Uma ação para engajar, capacitar e aproximar o canal.</h2>
+        <p class="section-text">
+          Este quiz foi criado para reforçar temas importantes do universo de segurança cibernética e destacar a parceria entre TD SYNNEX e Palo Alto Networks na construção de oportunidades mais consultivas, estratégicas e alinhadas às necessidades dos clientes.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Conteúdo direcionado</h3>
+          <p>Perguntas voltadas a conceitos relevantes para profissionais que atuam com soluções de cybersecurity.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Experiência rápida</h3>
+          <p>Formato simples, objetivo e interativo para incentivar a participação durante o evento ou ação digital.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Parceria estratégica</h3>
+          <p>Uma iniciativa que reforça o compromisso da TD SYNNEX e da Palo Alto Networks com capacitação e geração de valor ao canal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiz-section site-shell" id="quiz">
+      <div class="quiz-container">
+        <div class="quiz-banner">
+          <div>
+            <h2>Quiz Palo Alto Networks</h2>
+            <p>Responda às perguntas e descubra o quanto você sabe sobre segurança cibernética.</p>
+          </div>
+          <span class="secure-badge">🔒 Cyber Quiz</span>
+        </div>
+
+        <div class="quiz-embed">
+          <script>(function(q,u,i,z,r){z=q.createElement(u),r=q.getElementsByTagName(u)[0];z.async=1;z.src=i;r.parentNode.insertBefore(z,r);})(document,'script','https://pt.quizur.com/js/embedder.js');</script><ins class="quizurembed" data-id="trivia/quiz-palo-alto-networks-teste-seus-conhecimentos-em-seguranca-cibernetica-1rqYY"></ins>
+          <div style="text-align:center; margin-top:20px"><a href="https://pt.quizur.com" target="_blank" rel="noopener" style="color:#9aa6b2; text-decoration: none"> <img src="https://pt.quizur.com/favicon-32x32.png" alt="Quizur Logo" style="width: 25px; vertical-align: middle; margin-right: 6px;"/> Criado no Quizur</a> </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="site-shell footer-inner">
+      <p>© 2026 TD SYNNEX. Ação em parceria com Palo Alto Networks.</p>
+      <div class="footer-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#quiz">Acessar quiz</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
